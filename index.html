@@ -230,8 +230,8 @@
   <div class="hoje" data-hoje>
     <b>2 a 17 de outubro · 5 aulas</b>
     <small>Horários de Lisboa · Totalmente online via Zoom</small>
-    <small class="hoje-preco" data-hoje-preco hidden></small>
-    <a class="cta-btn" href="#precos" data-hoje-btn hidden>Garantir o Meu Lugar</a>
+    <small class="hoje-preco" data-hoje-preco>A Turma de outubro de 2026 já está a caminhar. Se queres fazer o Nível II na próxima turma, entra na lista de espera e guardo-te o lugar.</small>
+    <a class="cta-btn" href="#lista-de-espera" data-hoje-btn>Entrar na lista de espera</a>
   </div>
   <p class="lema">"CURAR é Ser um Canal através do qual Deus Manifesta a Sua Vontade Total!"</p>
   </header>
@@ -406,7 +406,7 @@
       var feat = document.querySelector("#pricing-grid .price-card.featured");
       var hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
       if (feat) {
-        hp.textContent = "Hoje: " + feat.querySelector(".amount").textContent + " · " + feat.querySelector(".tag").textContent;
+        hp.textContent = "Hoje: " + feat.querySelector(".amount").textContent + " · " + feat.querySelector(".tag").textContent; hb.textContent = "Garantir o Meu Lugar";
         var a = feat.querySelector(".buy-btn"); hb.href = a.href; hb.target = "_blank"; hb.rel = "noopener";
         hp.hidden = false; hb.hidden = false;
       } else {
