@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Divine Presence Healing™ Nível II · convite exclusivo a quem já fez o Nível I, com João Carlos Paliteiro. Turma de outubro de 2026.">
 <title>DPH Nível II</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Divine Presence Healing™ — Nível II | Beyond">
@@ -20,7 +21,7 @@
   :root{
     --gold:#C9A063;
     --gold-soft:#E4C98A;
-    --gold-deep:#9C7A3E;
+    --gold-deep:#7F6332;
     --indigo:#2E2454;
     --indigo-soft:#4A3B7A;
     --ray:#3A5FA0;
@@ -161,7 +162,7 @@
   .fine-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
   @media (max-width:640px){.fine-grid{grid-template-columns:1fr}}
   .fine-card{background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
-  .fine-card h4{font-family:var(--caps);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
+  .fine-card h3,.fine-card h4{font-family:var(--caps);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
   .fine-card p{margin:0;font-size:15px;color:var(--ink-soft)}
   .bonus-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .bonus-list li{
@@ -193,15 +194,33 @@
   footer .sig{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--gold-deep)}
   footer .meta{margin-top:10px;font-size:15px;color:var(--ink-soft);opacity:.8;max-width:480px;margin-inline:auto}
   ::selection{background:rgba(203,163,92,0.35)}
+
+/* v2 · Padrão de Páginas: rodapé legal */
+.legal{margin:12px 0 0;font-size:13px;line-height:1.6;text-align:inherit}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 2px}
+/* v2: no telemóvel a tabela do calendário era mais larga do que o ecrã */
+@media (max-width:440px){table.schedule th,table.schedule td{padding-left:6px;padding-right:6px}table.schedule th{letter-spacing:.06em}}
+
+/* v2 · bloco do 1.º ecrã */
+.hoje{display:grid;gap:4px;justify-items:center;text-align:center;max-width:430px;margin:18px auto 6px;background:var(--card-bg);border:1px solid var(--line);border-radius:16px;padding:16px 22px;box-shadow:var(--shadow)}.hoje b{font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--indigo);line-height:1.25}.hoje small{font-size:16px;color:var(--ink-soft)}.hoje .hoje-preco{font-weight:600;color:var(--indigo)}.hoje .cta-btn{margin-top:10px;font-size:15px;padding:14px 26px}
+[data-hoje] [hidden]{display:none!important}
 </style></head><body>
 
 <div class="stars"></div>
 <div class="wrap">
 
+  <header style="display:contents">
   <div class="eyebrow">BEYOND · ACADEMIA DE EVOLUÇÃO DIVINA</div>
   <div class="badge-exclusive">✨ Convite exclusivo — para quem já foi aluno do Nível I</div>
   <h1 class="title">Divine Presence Healing<sup style="font-size:.5em">™</sup><br>Nível II</h1>
+  <div class="hoje" data-hoje>
+    <b>2 a 17 de outubro · 5 aulas</b>
+    <small>Horários de Lisboa · Totalmente online via Zoom</small>
+    <small class="hoje-preco" data-hoje-preco hidden></small>
+    <a class="cta-btn" href="#precos" data-hoje-btn hidden>Garantir o Meu Lugar</a>
+  </div>
   <p class="lema">"CURAR é Ser um Canal através do qual Deus Manifesta a Sua Vontade Total!"</p>
+  </header>
+  <main>
 
   <section id="convite">
     <div class="intro-card">
@@ -368,15 +387,23 @@
           activeSet = true;
         }
       });
+      /* v2 · bloco do 1.º ecrã: o mesmo preço e o mesmo link do cartão em destaque */
+      var feat = document.querySelector("#pricing-grid .price-card.featured");
+      var hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
+      if (feat) {
+        hp.textContent = "Hoje: " + feat.querySelector(".amount").textContent + " · " + feat.querySelector(".tag").textContent;
+        var a = feat.querySelector(".buy-btn"); hb.href = a.href; hb.target = "_blank"; hb.rel = "noopener";
+        hp.hidden = false; hb.hidden = false;
+      }
     })();
     </script>
     <div class="fine-grid">
       <div class="fine-card">
-        <h4>Parcelamento</h4>
+        <h3>Parcelamento</h3>
         <p>2 mensalidades (aplica-se apenas ao desconto Early Bird ou preço normal) ou 3 mensalidades (preço normal aplicado). Fala com João para organizar o parcelamento.</p>
       </div>
       <div class="fine-card">
-        <h4>Vem com Amig@s</h4>
+        <h3>Vem com Amig@s</h3>
         <p>Traz 1 amigo: paga metade. 2 amigos: entrada gratuita. Fala com João para ativar este desconto.</p>
       </div>
     </div>
@@ -425,9 +452,12 @@
     </div>
   </section>
 
-  <footer>
+  </main>
+
+<footer>
     <div class="sig">Com Amor, João Carlos</div>
-  </footer>
+    <p class="legal"><a href="https://joaopaliteiro.com/portugu%C3%AAs/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://joaopaliteiro.com/portugu%C3%AAs/termos-e-condi%C3%A7oes" target="_blank" rel="noopener">Termos e Condições</a></p>
+</footer>
 
 </div>
 </body></html>
